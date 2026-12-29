@@ -1,0 +1,31 @@
+from __future__ import annotations
+from enum import Enum
+
+
+class TextType(Enum):
+    PLAIN_TEXT = "plain_text"
+    BOLD_TEXT = "bold_text"
+    ITALIC_TEXT = "italic_text"
+    CODE_TEXT = "code_text"
+    LINK = "link"
+    IMAGE = "image"
+
+class TextNode:
+    def __init__(self, text: str, text_type: TextType, url: str | None) -> None:
+        self.text = text
+        self.text_type = text_type
+        self.url = url
+
+    def __eq__(self, other) -> bool:
+        return (
+            type(self) == type(other) and
+            self.text == other.text and
+            self.text_type.value == other.text_type.value and
+            (
+                (self.url is None and other.url is None) or
+                (self.url == other.url)
+            )
+        )
+
+    def __repr__(self) -> str:
+        return f"TextNode({self.text}, {self.text_type}, {self.url})"
